@@ -1,4 +1,4 @@
-const CACHE = 'ttutturu-v1';
+const CACHE = 'ttutturu-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -19,8 +19,26 @@ self.addEventListener('activate', e => {
   );
 });
 
+// HTML/navigation = network-first (toujours la derniere version en ligne, cache en secours hors-ligne)
+// Reste (icones, manifest) = cache-first avec mise a jour en arriere-plan
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  const isHTML = e.request.mode === 'navigate'
+    || url.pathname.endsWith('/')
+    || url.pathname.endsWith('index.html');
+
+  if (isHTML) {
+    e.respondWith(
+      fetch(e.request).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       const copy = res.clone();
