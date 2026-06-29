@@ -1,444 +1,324 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ttutturu Trail · Plan 12 semaines</title>
-<meta name="description" content="Plan d'entraînement 12 semaines pour le Ttutturu Trail — 43 km / 3270 m D+, le 19 septembre 2026.">
-<meta name="theme-color" content="#0C1714">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14302a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ttutturu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Plan Ttutturu Trail · 43 km / 3270 m</title>
 <style>
-  :root{
-    --pine:#0C1714;        /* fond profond, sapin de nuit */
-    --pine-2:#11211C;      /* cartes */
-    --pine-3:#16302A;      /* hover / bordures vives */
-    --line:#21372F;        /* hairlines */
-    --summit:#F2A65A;      /* or du sommet au lever du jour */
-    --summit-dim:#9c6b39;
-    --altitude:#56C596;    /* vert altitude */
-    --ice:#7FD7E8;         /* teal glaciaire */
-    --rose:#E8836B;        /* effort / course */
-    --ink:#F4F2EC;         /* texte clair */
-    --mist:#8FA59C;        /* texte secondaire */
-    --mist-2:#5E7268;      /* texte tertiaire */
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--pine);
-    color:var(--ink);
-    font-family:'Inter',system-ui,sans-serif;
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
-
-  /* ---------- HERO ---------- */
-  header.hero{
-    position:relative;
-    padding:48px 0 0;
-    border-bottom:1px solid var(--line);
-    overflow:hidden;
-  }
-  .eyebrow{
-    font-family:'Space Mono',monospace;
-    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
-    color:var(--summit);
-  }
-  h1{
-    font-family:'Anton',sans-serif;
-    font-weight:400;
-    font-size:clamp(52px,15vw,116px);
-    line-height:.92;
-    letter-spacing:.01em;
-    text-transform:uppercase;
-    margin:10px 0 4px;
-  }
-  h1 .sub{display:block;color:var(--mist);font-size:.3em;letter-spacing:.04em}
-  .stats{
-    display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px;
-  }
-  .stat{
-    flex:1 1 120px;
-    background:var(--pine-2);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:16px 18px;
-  }
-  .stat .num{font-family:'Anton',sans-serif;font-size:34px;line-height:1}
-  .stat .num.gold{color:var(--summit)}
-  .stat .num.ice{color:var(--ice)}
-  .stat .lbl{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-top:6px}
-
-  /* elevation signature */
-  .profile{display:block;width:100%;height:90px;margin-top:6px}
-  .profile path.fill{fill:url(#g)}
-  .profile path.stroke{fill:none;stroke:var(--summit);stroke-width:2;
-    stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s ease forwards .2s}
-  @keyframes draw{to{stroke-dashoffset:0}}
-
-  /* ---------- GLOBAL PROGRESS ---------- */
-  .global{
-    background:var(--pine-2);border:1px solid var(--line);
-    border-radius:14px;padding:18px 20px;margin:22px 0 8px;
-    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-  }
-  .global .meta{flex:1 1 160px}
-  .global .ttl{font-size:13px;color:var(--mist);font-family:'Space Mono',monospace;letter-spacing:.06em}
-  .global .pct{font-family:'Anton',sans-serif;font-size:30px;color:var(--altitude)}
-  .bar{height:8px;background:var(--pine-3);border-radius:99px;overflow:hidden;flex:1 1 100%;margin-top:4px}
-  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--altitude),var(--ice));width:0;transition:width .5s ease}
-  .reset{
-    background:none;border:1px solid var(--line);color:var(--mist);
-    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;
-    padding:8px 12px;border-radius:8px;cursor:pointer;text-transform:uppercase;
-  }
-  .reset:hover{border-color:var(--rose);color:var(--rose)}
-
-  /* ---------- LEGEND ---------- */
-  .legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:24px 0 8px}
-  .legend span{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mist)}
-  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
-  .d-repos{background:var(--mist-2)}
-  .d-footing{background:var(--altitude)}
-  .d-deniv{background:var(--summit)}
-  .d-longue{background:var(--ice)}
-  .d-renfo{background:#b48cd4}
-  .d-course{background:var(--rose)}
-
-  /* ---------- PHASE TITLES ---------- */
-  .phase-head{
-    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--summit);
-    margin:38px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);
-    display:flex;justify-content:space-between;align-items:baseline;gap:8px;
-  }
-  .phase-head .note{color:var(--mist-2);letter-spacing:.04em;text-transform:none;font-size:11px}
-
-  /* ---------- WEEK CARD ---------- */
-  .week{
-    background:var(--pine-2);border:1px solid var(--line);
-    border-radius:16px;margin-bottom:12px;overflow:hidden;
-  }
-  .week.done{border-color:var(--altitude)}
-  .whead{
-    display:flex;align-items:center;gap:14px;
-    padding:16px 18px;cursor:pointer;user-select:none;
-  }
-  .whead:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
-  .wnum{
-    font-family:'Anton',sans-serif;font-size:24px;line-height:1;
-    width:46px;height:46px;flex:0 0 46px;border-radius:12px;
-    background:var(--pine-3);display:flex;align-items:center;justify-content:center;
-    color:var(--ink);
-  }
-  .week.done .wnum{background:var(--altitude);color:var(--pine)}
-  .winfo{flex:1;min-width:0}
-  .winfo .wt{font-weight:700;font-size:15px}
-  .winfo .wd{font-family:'Space Mono',monospace;font-size:11px;color:var(--mist);letter-spacing:.04em;margin-top:2px}
-  .wright{text-align:right;flex:0 0 auto}
-  .wright .vol{font-family:'Space Mono',monospace;font-size:12px;color:var(--mist)}
-  .wright .vol b{color:var(--summit);font-weight:700}
-  .chev{flex:0 0 auto;color:var(--mist-2);transition:transform .25s ease;font-size:13px}
-  .week.open .chev{transform:rotate(90deg)}
-
-  .wprog{height:4px;background:var(--pine-3);position:relative}
-  .wprog > i{position:absolute;inset:0 100% 0 0;background:var(--altitude);transition:right .4s ease}
-
-  .wbody{display:none;padding:6px 18px 12px}
-  .week.open .wbody{display:block}
-
-  .day{
-    display:flex;align-items:flex-start;gap:12px;
-    padding:11px 0;border-top:1px solid var(--line);
-  }
-  .day:first-child{border-top:none}
-  .daylabel{
-    font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--mist-2);
-    width:34px;flex:0 0 34px;padding-top:3px;
-  }
-  .check{
-    flex:0 0 auto;margin-top:1px;width:20px;height:20px;border-radius:6px;
-    border:1.5px solid var(--line);background:var(--pine);cursor:pointer;
-    display:flex;align-items:center;justify-content:center;transition:.15s;
-  }
-  .check svg{width:12px;height:12px;opacity:0;transform:scale(.5);transition:.15s}
-  .check.on{background:var(--altitude);border-color:var(--altitude)}
-  .check.on svg{opacity:1;transform:scale(1)}
-  .check.rest{border-style:dashed;cursor:default;opacity:.5}
-  .check:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
-  .dcontent{flex:1;min-width:0}
-  .dtype{
-    display:inline-block;font-family:'Space Mono',monospace;font-size:10px;
-    letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:5px;
-    margin-bottom:3px;color:var(--pine);font-weight:700;
-  }
-  .t-repos{background:var(--mist-2);color:var(--ink)}
-  .t-footing{background:var(--altitude)}
-  .t-deniv{background:var(--summit)}
-  .t-longue{background:var(--ice)}
-  .t-renfo{background:#b48cd4}
-  .t-course{background:var(--rose)}
-  .dtext{font-size:13.5px;color:var(--ink)}
-  .day.checked .dtext{color:var(--mist);text-decoration:line-through;text-decoration-color:var(--mist-2)}
-  .wtip{
-    font-size:12px;color:var(--mist);font-style:italic;
-    background:var(--pine);border-left:2px solid var(--summit-dim);
-    padding:8px 12px;border-radius:0 8px 8px 0;margin-top:10px;
-  }
-
-  /* ---------- FOOTER ---------- */
-  footer{margin:46px 0 60px;padding-top:22px;border-top:1px solid var(--line);color:var(--mist-2);font-size:12px}
-  footer b{color:var(--mist)}
-
-  @media (max-width:560px){
-    .wright .vol{font-size:11px}
-    .stat .num{font-size:28px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-    html{scroll-behavior:auto}
-  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:#e7eee8}
+  #app{
+    --ink:#14302a;--forest:#2f5d50;--moss:#6f8f7e;--mist:#e7eee8;--paper:#fff;--line:#d6e0d8;--soft:#f4f7f4;
+    --red:#b23a22;--gold:#c5872a;--blue:#4a6479;--muted:#5d6e63;
+    --num:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-family:var(--body);color:var(--ink);max-width:520px;margin:0 auto;
+    padding:0 14px calc(40px + env(safe-area-inset-bottom));background:var(--mist);min-height:100vh}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  .hero{background:var(--ink);color:#eaf0ea;border-radius:0 0 20px 20px;margin:0 -14px 16px;padding:calc(22px + env(safe-area-inset-top)) 20px 18px;overflow:hidden}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);font-weight:700}
+  .title{font-size:26px;line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+  .sub{font-size:13px;color:#a9bdb1;margin-bottom:14px}.sub b{color:#eaf0ea;font-weight:700}
+  .ridge{width:100%;height:84px;display:block}
+  .countbar{display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px}
+  .count{font-family:var(--num);font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .count small{font-size:12px;color:var(--moss);font-family:var(--body)}
+  .summit{font-family:var(--num);font-size:12px;color:var(--gold);text-align:right;line-height:1.4}
+  .prog{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+  .prog .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+  .prog .lab{font-size:12px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;font-weight:700}
+  .prog .val{font-family:var(--num);font-size:14px;font-weight:700;color:var(--forest)}
+  .track{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--forest),var(--moss));border-radius:99px;transition:width .5s}
+  .alert{background:#fbeee6;border:1px solid #eccdb9;color:#8a4a22;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.4;margin-bottom:14px}
+  .alert b{font-weight:700}
+  .seclab{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:18px 4px 10px}
+  .wk{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .wk.now{border-color:var(--forest);box-shadow:0 4px 18px rgba(47,93,80,.16)}.wk.done{opacity:.72}
+  .wkhead{display:flex;align-items:center;gap:12px;padding:14px 15px;cursor:pointer;user-select:none}
+  .wknum{font-family:var(--num);font-size:13px;font-weight:700;color:var(--moss);min-width:30px}
+  .wktit{flex:1}.wktit .r{font-size:15px;font-weight:700;letter-spacing:-.01em}.wktit .d{font-size:12px;color:var(--muted);margin-top:1px}
+  .tag{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:99px;white-space:nowrap}
+  .t-recup{background:#e6efe9;color:#3f6957}.t-build{background:#e3efe5;color:#2f5d50}.t-pic{background:#f7e6df;color:var(--red)}
+  .t-aff{background:#e4ebf1;color:var(--blue)}.t-course{background:#f7ecd5;color:#9a6614}.t-regen{background:#f0e7e2;color:#8a4a22}
+  .now-pill{font-size:10px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--forest);padding:3px 8px;border-radius:99px}
+  .chev{color:var(--moss);transition:transform .25s;font-size:13px}.wk.open .chev{transform:rotate(90deg)}
+  .body{display:none;padding:0 13px 10px}.wk.open .body{display:block}
+  .sess{border-top:1px solid var(--soft)}
+  .srow{display:flex;align-items:flex-start;gap:11px;padding:11px 2px;cursor:pointer}
+  .box{flex:none;width:24px;height:24px;border:2px solid var(--line);border-radius:7px;margin-top:1px;display:grid;place-items:center;background:#fff;transition:.15s}
+  .box svg{width:14px;height:14px;opacity:0;transform:scale(.5);transition:.15s}
+  .sess.ok .box{background:var(--forest);border-color:var(--forest)}.sess.ok .box svg{opacity:1;transform:scale(1)}
+  .smid{flex:1;min-width:0}
+  .day{font-family:var(--num);font-size:10px;font-weight:700;color:var(--moss);letter-spacing:.04em}
+  .stitle{font-size:14px;line-height:1.3;font-weight:600;margin-top:1px}
+  .sess.ok .stitle{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--moss)}
+  .sess.key .stitle{font-weight:800}
+  .badge{font-family:var(--num);font-size:10.5px;font-weight:700;color:var(--forest);background:var(--soft);border:1px solid var(--line);padding:3px 6px;border-radius:6px;white-space:nowrap;margin-top:1px}
+  .sess.key .badge{color:#9a6614;background:#f9efd9;border-color:#ecd9a8}
+  .scaret{color:var(--line);font-size:12px;margin-top:3px;transition:transform .2s}.sess.exp .scaret{transform:rotate(90deg);color:var(--moss)}
+  .detail{display:none;padding:2px 0 12px 35px}.sess.exp .detail{display:block}
+  .detail ul{list-style:none;margin:0 0 8px}
+  .detail li{font-size:13px;line-height:1.45;color:#33433b;padding:3px 0 3px 14px;position:relative}
+  .detail li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--moss)}
+  .blk{border-radius:10px;padding:9px 11px;margin:7px 0;font-size:12.5px;line-height:1.45}
+  .blk .h{font-weight:800;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+  .b-renfo{background:#eef3f6;color:#2c4658}.b-renfo .h{color:#2c4658}
+  .b-nutri{background:#fbf3e3;color:#7a5512}.b-nutri .h{color:#9a6614}
+  .b-desc{background:#efeaf3;color:#4a3a5a}.b-desc .h{color:#5a3f72}
+  .blk ul{list-style:none}.blk li{padding:2px 0 2px 13px;position:relative}
+  .blk li:before{content:"–";position:absolute;left:0;opacity:.6}
+  .proto{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;overflow:hidden}
+  .phead{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;font-weight:700;font-size:14px}
+  .phead .pi{font-size:17px}.pbody{display:none;padding:0 14px 13px;font-size:13px;line-height:1.5;color:#33433b}.proto.open .pbody{display:block}
+  .pbody h4{font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--forest);margin:10px 0 4px}
+  .pbody ul{list-style:none;margin:2px 0}.pbody li{padding:3px 0 3px 14px;position:relative}
+  .pbody li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--moss)}
+  .ztab{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}
+  .ztab td,.ztab th{border:1px solid var(--line);padding:5px 7px;text-align:left}.ztab th{background:var(--soft);font-size:11px}
+  .ztab td:first-child{font-weight:700}
+  .reset{display:block;width:100%;margin:18px 0 0;padding:12px;background:none;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;font-weight:600;font-family:var(--body)}
+  .foot{text-align:center;font-size:11px;color:var(--moss);margin-top:14px;line-height:1.5}
 </style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Préparation · 12 semaines · objectif 19 sept. 2026</div>
-    <h1>Ttutturu<span class="sub">Trail · 43 km / 3270 m D+</span></h1>
-
-    <div class="stats">
-      <div class="stat"><div class="num gold">43</div><div class="lbl">kilomètres</div></div>
-      <div class="stat"><div class="num gold">3270</div><div class="lbl">mètres D+</div></div>
-      <div class="stat"><div class="num ice" id="countdown">–</div><div class="lbl" id="cd-label">jours avant le départ</div></div>
-    </div>
-
-    <svg class="profile" viewBox="0 0 880 90" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#F2A65A" stop-opacity=".28"/>
-          <stop offset="1" stop-color="#F2A65A" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <path class="fill" d="M0,82 L70,60 L130,72 L200,30 L260,50 L330,18 L400,44 L470,8 L540,40 L610,22 L680,58 L750,34 L820,66 L880,52 L880,90 L0,90 Z"/>
-      <path class="stroke" d="M0,82 L70,60 L130,72 L200,30 L260,50 L330,18 L400,44 L470,8 L540,40 L610,22 L680,58 L750,34 L820,66 L880,52"/>
-    </svg>
+<div id="app">
+<div class="hero">
+  <div class="eyebrow">Hergaraiko Maratoia · Mendive</div>
+  <div class="title">Ttutturu Trail</div>
+  <div class="sub"><b>43 km</b> · <b>3 270 m D+</b> · sam. 19 sept. 2026</div>
+  <svg class="ridge" id="ridge" viewBox="0 0 480 84" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="countbar">
+    <div class="count" id="count">J–<small id="countlab"></small></div>
+    <div class="summit">SOMMET<br>3 270 m</div>
   </div>
-</header>
-
-<main class="wrap">
-
-  <div class="global">
-    <div class="meta">
-      <div class="ttl">Progression du plan</div>
-      <div><span class="pct" id="gpct">0%</span></div>
-      <div class="bar"><i id="gbar"></i></div>
-    </div>
-    <button class="reset" id="reset">Réinitialiser</button>
-  </div>
-
-  <div class="legend">
-    <span><i class="dot d-repos"></i>Repos</span>
-    <span><i class="dot d-footing"></i>Footing</span>
-    <span><i class="dot d-deniv"></i>Dénivelé / côtes</span>
-    <span><i class="dot d-longue"></i>Sortie longue</span>
-    <span><i class="dot d-renfo"></i>Renfo / mobilité</span>
-    <span><i class="dot d-course"></i>Course</span>
-  </div>
-
-  <div id="weeks"></div>
-
-  <footer>
-    <p><b>Comment lire le plan.</b> 3 séances de course par semaine (footing facile, dénivelé, sortie longue) + 1 à 2 séances de renforcement. Les semaines 4 et 8 sont des semaines de <b>récupération</b> volontaire : on lève le pied pour que le corps assimile. Le pic d'entraînement est en S9–S10, suivi de l'<b>affûtage</b> (S11–S12) où l'on réduit le volume pour arriver frais le jour J.</p>
-    <p style="margin-top:10px">Coche chaque séance réalisée : ta progression est sauvegardée automatiquement sur cet appareil. 🏔️</p>
-  </footer>
-</main>
-
+</div>
+<div class="prog">
+  <div class="row"><span class="lab">Ma progression</span><span class="val" id="pval">0 / 48</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+<div class="alert" id="alert">🩹 <b>Semaine en cours = régénération.</b> Tu ne recours pas tant que descendre un escalier n’est pas indolore. Repartir trop tôt = blessure. On a le temps.</div>
+<div class="seclab">Plan · 12 semaines</div>
+<div id="weeks"></div>
+<div class="seclab">Protocoles & repères</div>
+<div id="protos"></div>
+<button class="reset" id="reset">Réinitialiser ma progression</button>
+<div class="foot">Coches sauvegardées dans ce navigateur · v2026.1</div>
+</div>
 <script>
-const RACE = new Date('2026-09-19T08:00:00');
-const TYPES = {
-  repos:   ['t-repos','Repos'],
-  footing: ['t-footing','Footing'],
-  deniv:   ['t-deniv','Dénivelé'],
-  longue:  ['t-longue','Sortie longue'],
-  renfo:   ['t-renfo','Renfo'],
-  course:  ['t-course','Course'],
-};
-const DAYS = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+(function(){
+  const RENFO={
+    A:{name:"Renfo — Phase Adaptation",sets:"2×/sem (mar+jeu) · 3 × 8-10 · tempo contrôlé, charge modérée",
+       ex:["Squat (gobelet ou barre)","Fente avant","Soulevé de terre roumain","Mollets debout 3×15","Step-down excentrique : descends en 3 s (anti-courbatures descente)","Gainage : planche 3×40 s + latéral 3×30 s/côté"]},
+    B:{name:"Renfo — Phase Force max",sets:"Mar LOURD 4-5 reps · Jeu version allégée · récup 2-3 min entre séries",
+       ex:["Squat lourd 4×5","Hip thrust ou soulevé de terre 4×5","Fente lestée 3×6/jambe","Pliométrie légère : sauts bas 2×6 + pogos 2×10 (raideur/économie)","Step-down excentrique tempo 3 s 3×8","Gainage dynamique 3 séries"]},
+    C:{name:"Renfo — Phase Maintien explosif",sets:"Mar seulement · 3 × 4-5 explosif, charge moyenne, peu de volume",
+       ex:["Squat moyen, montée explosive 3×5","Soulevé de terre léger 3×5","Sauts bas 2×5 (qualité, pas de fatigue)","Gainage 2 séries","⚠️ Dernière séance lourde à J-7 MAX, puis stop"]},
+    D:{name:"Renfo — Entretien (affûtage)",sets:"très léger, fraîcheur prioritaire",
+       ex:["Mobilité hanches/chevilles 15 min","Gainage 2×30 s","Aucune charge lourde"]}
+  };
+  const PROTOS=[
+    {ic:"🍌",t:"Nutrition — le fix n°1 de ton décrochage",h:"nutri"},
+    {ic:"🏋️",t:"Renforcement — les 4 phases",h:"renfo"},
+    {ic:"⬇️",t:"Descente — anti-courbatures",h:"desc"},
+    {ic:"❤️",t:"Zones cardiaques (FC max ≈ 180)",h:"zones"},
+    {ic:"📉",t:"Affûtage & autorégulation",h:"aff"},
+    {ic:"🥾",t:"Bâtons & jour J",h:"jourj"}
+  ];
+  const PROTOHTML={
+    nutri:`<p>Ton effondrement de FC à Cauterets = réservoir glycogène vide. On entraîne l’estomac comme un muscle (« gut training »).</p>
+      <h4>Progression sur les sorties longues</h4><ul>
+      <li>S3-4 : <b>40-50 g</b> de glucides/heure</li><li>S6 : <b>60 g/h</b></li>
+      <li>S7 : <b>70 g/h</b> + <b>500-800 mg de sodium/h</b></li><li>S9-10 : <b>80-90 g/h</b> (simulation course)</li></ul>
+      <h4>Règles d’or</h4><ul>
+      <li>Tu commences à manger <b>avant 45 min</b>, pas quand la faim arrive (trop tard = le mur)</li>
+      <li>Glucides en ratio <b>glucose:fructose 2:1</b> (gels « 2:1 ») = absorption supérieure</li>
+      <li>Teste en S9-10 <b>exactement</b> les produits du jour J — rien de nouveau en course</li>
+      <li>Course : recharge glucidique J-2/J-1 · petit-déj 3 h avant</li></ul>`,
+    renfo:`<p>Le grand absent des plans amateurs. Améliore l’économie de course, protège des blessures, muscle la descente.</p>
+      <h4>A · Adaptation (S2-5)</h4><ul>${RENFO.A.ex.map(e=>"<li>"+e+"</li>").join("")}</ul><p><i>${RENFO.A.sets}</i></p>
+      <h4>B · Force max (S6-8)</h4><ul>${RENFO.B.ex.map(e=>"<li>"+e+"</li>").join("")}</ul><p><i>${RENFO.B.sets}</i></p>
+      <h4>C · Maintien explosif (S9-10)</h4><ul>${RENFO.C.ex.map(e=>"<li>"+e+"</li>").join("")}</ul><p><i>${RENFO.C.sets}</i></p>
+      <h4>D · Entretien (S11-12)</h4><ul>${RENFO.D.ex.map(e=>"<li>"+e+"</li>").join("")}</ul>`,
+    desc:`<p>Les descentes de Cauterets t’ont détruit les cuisses (escaliers). La descente se <b>travaille</b>, progressivement, dès la phase spécifique.</p>
+      <h4>Le drill (fin du footing du jeudi, dès S6)</h4><ul>
+      <li>6 à 8 × 1-2 min de <b>descente contrôlée</b></li>
+      <li>Cadence haute, <b>petits pas</b>, buste légèrement en avant</li>
+      <li>On freine avec les <b>muscles</b> (quadris), pas les articulations</li>
+      <li>Augmente le dénivelé descendu semaine après semaine</li>
+      <li>Couplé au step-down excentrique du renfo = blindage des cuisses</li></ul>`,
+    zones:`<p>FC max estimée ~180 (ton max relevé : 179). En montée tu seras haut même en marchant — c’est normal, là tu gères à la sensation.</p>
+      <table class="ztab"><tr><th>Zone</th><th>%FCmax</th><th>BPM</th><th>Usage</th></tr>
+      <tr><td>Z2 endurance</td><td>72-80%</td><td>130-144</td><td>Footings, base de la longue</td></tr>
+      <tr><td>Z3 seuil</td><td>80-88%</td><td>144-158</td><td>Tempo</td></tr>
+      <tr><td>Z4 VO₂</td><td>88-95%</td><td>158-171</td><td>Côtes, vivacité</td></tr></table>
+      <p style="margin-top:6px"><b>80 % de ton temps en Z2.</b> La durabilité se construit en bas, pas en cramant.</p>`,
+    aff:`<h4>Affûtage (S11-12)</h4><ul>
+      <li>Volume <b>−40 %</b>, mais on <b>garde l’intensité</b> (séances courtes et vives)</li>
+      <li>Aucune grosse sortie longue après la S10</li>
+      <li>C’est là que la forme « sort » — ne panique pas si tu te sens un peu paresseux</li></ul>
+      <h4>Autorégulation (règle d’or)</h4><ul>
+      <li>La <b>sortie longue du dimanche est prioritaire</b> : protège-la</li>
+      <li>Si FC de repos +7 bpm au réveil / mauvais sommeil / courbatures persistantes → transforme la qualité du mardi en footing facile, ou repos</li>
+      <li>Mieux vaut « un peu sous-entraîné et frais » que « bien entraîné et cramé »</li></ul>`,
+    jourj:`<h4>Bâtons</h4><ul>
+      <li>Sur 3 270 m, ils déchargent les jambes de plusieurs %</li>
+      <li>À tester dès la S7 et sur la simu S9 — la technique s’apprend</li>
+      <li>⚠️ Vérifie qu’ils sont <b>autorisés au règlement Ttutturu</b></li></ul>
+      <h4>Jour J — 19/09</h4><ul>
+      <li>Recharge glucidique J-2/J-1</li><li>Petit-déj 3 h avant, testé à l’entraînement</li>
+      <li>Pacing : <b>marche tôt les montées</b>, garde du cœur pour après le km 26 (là où tu avais lâché)</li>
+      <li>80-90 g de glucides/h dès le départ</li></ul>`
+  };
 
-// 12 semaines. d = [type, texte] par jour (Lun→Dim)
-const PLAN = [
- {n:1,t:'Fondation',ph:'Bloc 1 — Fondation aérobie',date:'29 juin → 5 juil',vol:'≈28 km',dp:'≈900 D+',
-  tip:"On pose les bases : courir lentement, longtemps, sans forcer. L'allure doit rester « conversation ».",
-  d:[['repos','Repos ou marche active 30 min'],['footing','Footing 45 min en aisance respiratoire (terrain roulant)'],['renfo','Renfo trail 30 min (gainage, squats, fentes, mollets) + mobilité'],['footing','Footing 50 min avec 6 côtes courtes (30 s en montée, récup en descente)'],['repos','Repos'],['longue','Sortie longue 1h15 sur sentier vallonné, allure facile'],['footing','Récup : rando 1h en montée douce ou repos']]},
+  // ---- séances types réutilisables ----
+  const FOOT=(min,extra)=>["Échauffement : 10 min progressif","Corps : "+min+" en Z2 (130-144 bpm) — tu dois pouvoir parler","Terrain vallonné si possible"].concat(extra||[]).concat(["Retour au calme : 5 min marche"]);
 
- {n:2,t:'Fondation',ph:'',date:'6 → 12 juil',vol:'≈32 km',dp:'≈1100 D+',
-  tip:"Premier volume sérieux. Si les jambes tirent, ralentis : la régularité prime sur la vitesse.",
-  d:[['repos','Repos'],['footing','Footing 50 min facile'],['renfo','Renfo 35 min + mobilité chevilles'],['deniv','Côtes : 8 × 45 s en montée (effort modéré), récup descente marchée'],['repos','Repos ou marche 30 min'],['longue','Sortie longue 1h30, ≈600 D+'],['footing','Footing souple 40 min ou rando 1h30']]},
+  const PLAN=[
+   {n:1,phase:"Régénération",tag:"t-regen",start:"2026-06-29",range:"30 juin – 6 juil.",dp:150,s:[
+     {d:"MAR",title:"Mobilité + marche",badge:"repos actif",detail:["Pas de course.","Mobilité hanches / chevilles / mollets : 15 min","Marche facile 30 min"]},
+     {d:"JEU",title:"Test d’escalier",badge:"conditionnel",detail:["Si descendre un escalier est INDOLORE → footing test 20-25 min très facile, à plat.","Si ça tire encore → marche + mobilité, on ne force pas."]},
+     {d:"VEN",title:"Cross léger (option)",badge:"30-40 min",detail:["Si envie de bouger : vélo ou natation 30-40 min très facile (sans impact).","Sinon repos total — c’est valide aussi."]},
+     {d:"DIM",title:"Marche active nature",badge:"45-60 min",long:1,detail:["Marche 45-60 min en nature, terrain souple.","Objectif : relancer la circulation, pas s’entraîner.","Gainage léger 2×30 s si tu veux."],renfo:null}]},
 
- {n:3,t:'Fondation',ph:'',date:'13 → 19 juil',vol:'≈36 km',dp:'≈1400 D+',
-  tip:"On introduit la marche rapide en montée : c'est une technique de course en trail, pas un échec.",
-  d:[['repos','Repos'],['footing','Footing 55 min + 4 lignes droites'],['renfo','Renfo 35 min + gainage'],['deniv','Côtes longues : 5 × 2 min en montée (marche rapide autorisée), récup descente'],['repos','Repos'],['longue','Sortie longue 1h45, ≈800 D+ : monter en marchant, descendre en courant'],['footing','Rando active 1h30–2h en montagne (technique de pente)']]},
+   {n:2,phase:"Reprise",tag:"t-build",start:"2026-07-06",range:"7 – 13 juil.",dp:900,s:[
+     {d:"MAR",title:"Côtes courtes 6×1’",badge:"~9 km",detail:["Échauffement : 15 min Z2","6 × 1 min en montée modérée (effort 7/10), récup en descendant en marchant","Retour au calme : 10 min"],renfo:"A"},
+     {d:"JEU",title:"Footing facile Z2",badge:"40 min",detail:FOOT("40 min"),renfo:"A"},
+     {d:"VEN",title:"Footing souple",badge:"8 km",detail:["35-45 min en Z2","4 lignes droites en fin (accélérations 20 s)"]},
+     {d:"DIM",title:"Sortie longue de reprise",badge:"14 km · 500 m",long:1,key:1,detail:["1h30-1h45 en Z2 sur terrain vallonné","Marche les montées raides, sans forcer","On réinstalle l’habitude de durée"],nutri:"Hydrate bien. Teste 1 gel vers 1h juste pour t’habituer."}]},
 
- {n:4,t:'Récupération',ph:'Semaine de respiration',date:'20 → 26 juil',vol:'≈24 km',dp:'≈700 D+',
-  tip:"Semaine allégée volontaire. Le corps progresse pendant le repos, pas pendant l'effort. Ne fais pas plus.",
-  d:[['repos','Repos'],['footing','Footing souple 40 min'],['renfo','Mobilité + gainage léger 25 min'],['footing','Footing 45 min avec 4 côtes courtes'],['repos','Repos'],['longue','Sortie longue allégée 1h15, ≈500 D+'],['repos','Repos ou marche 45 min']]},
+   {n:3,phase:"Base",tag:"t-build",start:"2026-07-13",range:"14 – 20 juil.",dp:1700,s:[
+     {d:"MAR",title:"Côtes 8×1’",badge:"~10 km",detail:["Échauffement 15 min","8 × 1 min montée (effort 7-8/10), récup descente marchée","Retour au calme 10 min"],renfo:"A"},
+     {d:"JEU",title:"Footing Z2 + lignes",badge:"45 min",detail:FOOT("45 min",["6 lignes droites de 20 s en fin"]),renfo:"A"},
+     {d:"VEN",title:"Moyenne sortie vallonnée",badge:"10 km · 600 m",detail:["1h en Z2","Cherche le dénivelé : enchaîne les bosses"]},
+     {d:"DIM",title:"Sortie longue",badge:"18 km · 900 m",long:1,key:1,detail:["2h-2h15 en Z2","Marche active dans les côtes (technique : petits pas, cadence)","Reste en Z2 même si tu te sens bien — c’est de l’endurance"],nutri:"Cible 40 g de glucides/h. Commence à manger avant 45 min."}]},
 
- {n:5,t:'Spécifique',ph:'Bloc 2 — Spécifique trail',date:'27 juil → 2 août',vol:'≈38 km',dp:'≈1600 D+',
-  tip:"On se rapproche du terrain de course. Commence à tester ton sac, ta gourde, tes barres.",
-  d:[['repos','Repos'],['footing','Footing 55 min + 5 côtes'],['renfo','Renfo trail 40 min (focus quadriceps / descente) + mobilité'],['deniv','Allure : 3 × 6 min en côte soutenue, récup 3 min (50 min total)'],['repos','Repos'],['longue','Sortie longue 2h, ≈1000 D+, terrain proche de la course'],['footing','Footing récup 45 min ou rando 2h']]},
+   {n:4,phase:"Base",tag:"t-build",start:"2026-07-20",range:"21 – 27 juil.",dp:2100,s:[
+     {d:"MAR",title:"Côtes 10×1’ + renfo lourd",badge:"~11 km",detail:["Échauffement 15 min","10 × 1 min montée soutenue, récup descente","Retour au calme 10 min"],renfo:"A"},
+     {d:"JEU",title:"Footing Z2",badge:"50 min",detail:FOOT("50 min"),renfo:"A"},
+     {d:"VEN",title:"Moyenne sortie",badge:"12 km · 700 m",detail:["1h10 en Z2 vallonné"]},
+     {d:"DIM",title:"Sortie longue",badge:"21 km · 1100 m",long:1,key:1,detail:["2h30 en Z2","Premier vrai test de durée + dénivelé","Soigne l’alimentation tout du long"],nutri:"Cible 50 g/h. Note tes sensations digestives."}]},
 
- {n:6,t:'Spécifique',ph:'',date:'3 → 9 août',vol:'≈42 km',dp:'≈1900 D+',
-  tip:"Premier week-end « enchaîné » : courir le dimanche sur des jambes fatiguées prépare la fin de course.",
-  d:[['repos','Repos'],['footing','Footing 60 min facile'],['renfo','Renfo 40 min + gainage'],['deniv','Côtes : 6 × 3 min montée soutenue, récup descente'],['repos','Repos ou marche'],['longue','Sortie longue 2h30, ≈1200 D+ (emporter ravito, tester bâtons)'],['footing','Footing souple 50 min sur jambes lourdes']]},
+   {n:5,phase:"Allègement",tag:"t-recup",start:"2026-07-27",range:"28 juil. – 3 août",dp:1200,s:[
+     {d:"MAR",title:"Tempo 2×10’",badge:"~9 km",detail:["Échauffement 15 min","2 × 10 min en Z3 (seuil, 144-158 bpm), 3 min trot entre","Retour au calme 10 min"],renfo:"A"},
+     {d:"JEU",title:"Footing récup",badge:"35 min",detail:FOOT("35 min facile")},
+     {d:"VEN",title:"Footing souple",badge:"8 km",detail:["40 min Z2 tranquille"]},
+     {d:"DIM",title:"Longue allégée",badge:"15 km · 700 m",long:1,key:1,detail:["1h45 en Z2","Semaine d’assimilation : on récupère pour mieux encaisser la suite"],nutri:"Maintien 50 g/h."}]},
 
- {n:7,t:'Spécifique',ph:'',date:'10 → 16 août',vol:'≈45 km',dp:'≈2100 D+',
-  tip:"Grosse semaine. Fais de la sortie longue une vraie répétition générale : alimentation, gestion de l'effort.",
-  d:[['repos','Repos'],['footing','Footing 60 min + 4 lignes droites'],['renfo','Renfo 40 min'],['deniv','Allure : 4 × 6 min en côte soutenue, récup 3 min'],['repos','Repos'],['longue','Sortie longue 2h45–3h, ≈1400 D+ (simulation course)'],['footing','Rando active 2h en montée ou footing 50 min']]},
+   {n:6,phase:"Spécifique",tag:"t-build",start:"2026-08-03",range:"4 – 10 août",dp:2700,s:[
+     {d:"MAR",title:"Seuil 2×12’ + force max",badge:"~11 km",detail:["Échauffement 15 min","2 × 12 min en Z3, 3 min trot entre","Retour au calme 10 min"],renfo:"B"},
+     {d:"JEU",title:"Footing Z2 + descentes",badge:"50 min",detail:FOOT("40 min"),descente:1,renfo:"B"},
+     {d:"VEN",title:"Moyenne vallonnée",badge:"13 km · 800 m",detail:["1h15 Z2, cherche le D+"]},
+     {d:"DIM",title:"Sortie longue spécifique",badge:"25 km · 1500 m",long:1,key:1,detail:["3h-3h15","Terrain le plus proche possible de la course (montagne)","Alterne course à plat / marche rapide en côte"],nutri:"Monte à 60 g/h."}]},
 
- {n:8,t:'Récupération',ph:'Semaine de respiration',date:'17 → 23 août',vol:'≈28 km',dp:'≈900 D+',
-  tip:"Récup avant le gros pic. On lève le pied volontairement pour absorber le bloc spécifique.",
-  d:[['repos','Repos'],['footing','Footing souple 45 min'],['renfo','Mobilité + gainage léger 25 min'],['footing','Footing 50 min avec 4 côtes'],['repos','Repos'],['longue','Sortie longue allégée 1h30, ≈700 D+'],['repos','Repos ou marche 1h']]},
+   {n:7,phase:"Spécifique",tag:"t-build",start:"2026-08-10",range:"11 – 17 août",dp:3100,s:[
+     {d:"MAR",title:"Seuil 3×10’",badge:"~11 km",detail:["Échauffement 15 min","3 × 10 min en Z3, 3 min trot entre","Retour au calme 10 min"],renfo:"B"},
+     {d:"JEU",title:"Footing Z2 + descentes",badge:"50 min",detail:FOOT("40 min"),descente:1,renfo:"B"},
+     {d:"VEN",title:"Moyenne vallonnée",badge:"14 km · 900 m",detail:["1h20 Z2 vallonné"]},
+     {d:"DIM",title:"Longue + bâtons",badge:"28 km · 1800 m",long:1,key:1,detail:["3h30-3h45","Premier test des BÂTONS dans les longues montées","Gros bloc de dénivelé : c’est le cœur de ta prépa"],nutri:"70 g/h + 500-800 mg sodium/h. Teste les produits du jour J."}]},
 
- {n:9,t:'Pic',ph:'Bloc 3 — Pic d\'entraînement',date:'24 → 30 août',vol:'≈48 km',dp:'≈2400 D+',
-  tip:"La sortie clé du samedi est la plus exigeante du plan. Reproduis les conditions exactes de la course.",
-  d:[['repos','Repos'],['footing','Footing 60 min facile'],['renfo','Renfo 40 min + mobilité'],['deniv','Côtes longues : 5 × 4 min montée, récup descente'],['repos','Repos'],['longue','★ Sortie longue clé 3h30, ≈1800 D+ — conditions course'],['footing','Footing récup 50 min ou rando souple']]},
+   {n:8,phase:"Allègement",tag:"t-recup",start:"2026-08-17",range:"18 – 24 août",dp:1600,s:[
+     {d:"MAR",title:"VO₂ 5×2’",badge:"~9 km",detail:["Échauffement 15 min","5 × 2 min en Z4 (158-171 bpm), 2 min trot entre","Retour au calme 10 min"],renfo:"B"},
+     {d:"JEU",title:"Footing récup",badge:"35 min",detail:FOOT("35 min facile")},
+     {d:"VEN",title:"Footing souple",badge:"10 km",detail:["45 min Z2"]},
+     {d:"DIM",title:"Longue allégée",badge:"20 km · 1000 m",long:1,key:1,detail:["2h15-2h30 Z2","On décharge avant les 2 grosses semaines de pic"],nutri:"60 g/h."}]},
 
- {n:10,t:'Pic',ph:'',date:'31 août → 6 sept',vol:'≈50 km',dp:'≈2600 D+',
-  tip:"Point culminant du plan. Après cette sortie de 4h, le plus dur est fait : place à l'affûtage.",
-  d:[['repos','Repos'],['footing','Footing 55 min + 4 lignes droites'],['renfo','Renfo allégé 35 min'],['deniv','Allure : 3 × 8 min en côte, récup 4 min'],['repos','Repos'],['longue','★ Sortie longue maximale 4h, ≈2000 D+ — tout le matériel de course'],['footing','Rando récup 1h30 ou repos']]},
+   {n:9,phase:"Pic — simulation",tag:"t-pic",start:"2026-08-24",range:"25 – 31 août",dp:3300,s:[
+     {d:"MAR",title:"Côtes VO₂ 6×2’ + explosif",badge:"~10 km",detail:["Échauffement 15 min","6 × 2 min en montée à fond (Z4), récup descente","Retour au calme 10 min"],renfo:"C"},
+     {d:"JEU",title:"Footing Z2 + descentes",badge:"45 min",detail:FOOT("35 min"),descente:1},
+     {d:"VEN",title:"Moyenne vallonnée",badge:"16 km · 900 m",detail:["1h30 Z2"]},
+     {d:"DIM",title:"SIMULATION COURSE",badge:"32 km · 2200 m",long:1,key:1,detail:["~5h — la séance reine de toute la prépa","Tenue, sac, bâtons, chaussures : EXACTEMENT le jour J","Terrain montagne, gros dénivelé","Objectif : franchir le mur du km 26 en restant alimenté","Note tout : ce qui passe, ce qui coince"],nutri:"80-90 g/h, ratio 2:1, produits définitifs. Répétition générale de la nutrition."}]},
 
- {n:11,t:'Affûtage',ph:'Affûtage — on arrive frais',date:'7 → 13 sept',vol:'≈32 km',dp:'≈1200 D+',
-  tip:"Le volume baisse, mais on garde le pied vif. Tu vas te sentir « trop reposé » : c'est normal et voulu.",
-  d:[['repos','Repos'],['footing','Footing 50 min + 5 côtes courtes (garder le pied vif)'],['renfo','Renfo léger 25 min + mobilité'],['deniv','Allure : 3 × 5 min en côte allure course, récup 3 min'],['repos','Repos'],['longue','Sortie longue réduite 2h, ≈900 D+ (dernière sortie consistante)'],['footing','Footing souple 40 min']]},
+   {n:10,phase:"Pic",tag:"t-pic",start:"2026-08-31",range:"1 – 7 sept.",dp:3100,s:[
+     {d:"MAR",title:"Seuil 2×12’",badge:"~11 km",detail:["Échauffement 15 min","2 × 12 min Z3","Retour au calme 10 min"],renfo:"C"},
+     {d:"JEU",title:"Footing Z2 + descentes",badge:"45 min",detail:FOOT("35 min"),descente:1},
+     {d:"VEN",title:"Moyenne vallonnée",badge:"15 km · 900 m",detail:["1h25 Z2"]},
+     {d:"DIM",title:"Dernière grosse longue",badge:"30 km · 2000 m",long:1,key:1,detail:["4h-4h30","Dernier gros stimulus — après, on ne fait plus que récupérer","Confirme tes réglages nutrition + bâtons"],nutri:"80 g/h, produits course."}]},
 
- {n:12,t:'Course',ph:'Semaine de course — Jour J samedi',date:'14 → 20 sept',vol:'Affûtage',dp:'3270 D+',
-  tip:"Prépare ton matériel jeudi soir. Vendredi : repos, hydratation, sommeil. Samedi : gère, mange, savoure.",
-  d:[['repos','Repos'],['footing','Footing léger 35 min + 4 accélérations courtes'],['repos','Repos ou mobilité 20 min'],['footing','Footing court 25 min + 3 lignes droites (réveil musculaire)'],['repos','Repos total — préparation matériel, hydratation, sommeil'],['course','🏁 TTUTTURU TRAIL — 43 km / 3270 m D+ · JOUR J'],['repos','Récupération : marche douce, étirements, célébration 🎉']]},
-];
+   {n:11,phase:"Affûtage",tag:"t-aff",start:"2026-09-07",range:"8 – 14 sept.",dp:1600,s:[
+     {d:"MAR",title:"Côtes vives 5×3’",badge:"~9 km",detail:["Échauffement 15 min","5 × 3 min montée allure course (Z3-4), récup descente","Garde de la fraîcheur, ne vide pas le réservoir"],renfo:"D"},
+     {d:"JEU",title:"Footing court + lignes",badge:"30 min",detail:["30 min Z2","5 lignes droites de 20 s"]},
+     {d:"VEN",title:"Footing très souple",badge:"8 km",detail:["35 min facile"]},
+     {d:"DIM",title:"Longue réduite modérée",badge:"18 km · 1000 m",long:1,key:1,detail:["2h max, allure facile","Dernière sortie avec un peu de volume — on lève le pied après"],nutri:"50 g/h, entretien."}]},
 
-const KEY='ttutturu_v1';
-let state = JSON.parse(localStorage.getItem(KEY) || '{}');
-function save(){localStorage.setItem(KEY, JSON.stringify(state));}
+   {n:12,phase:"Course",tag:"t-course",start:"2026-09-14",range:"15 – 19 sept.",dp:3270,s:[
+     {d:"MAR",title:"Réveil musculaire",badge:"30 min",detail:["30 min Z2 + 4 lignes droites","Jambes légères, rien de dur"]},
+     {d:"JEU",title:"Openers (déverrouillage)",badge:"25 min",detail:["20 min Z2","3 × 1 min à allure course pour « réveiller » sans fatiguer"]},
+     {d:"VEN",title:"Repos + prépa sac",badge:"veille",detail:["Repos total ou marche 20 min","Prépare sac, dossard, nutrition","Recharge glucidique, hydrate, couche-tôt"]},
+     {d:"DIM",title:"🏁 COURSE — Ttutturu Marathon",badge:"43 km · 3270 m",race:1,key:1,detail:["SAMEDI 19/09, 07h30","Pars prudent, marche les montées tôt","Mange 80-90 g/h DÈS le départ","Garde du cœur pour après le km 26","Tu es prêt. Fais-toi plaisir."],nutri:"Petit-déj 3h avant. 80-90 g/h. Sodium régulier."}]}
+  ];
 
-// total séances actives (hors repos)
-let totalActive = 0;
-PLAN.forEach(w=>w.d.forEach(d=>{ if(d[0]!=='repos') totalActive++; }));
+  const RACE=new Date("2026-09-19T07:30:00"),KEY="ttutturu:progress:v2";
+  let done=new Set();
+  try{const r=localStorage.getItem(KEY);if(r)done=new Set(JSON.parse(r));}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify([...done]));}catch(e){}}
+  const today=new Date();
+  document.getElementById("countlab").textContent=Math.max(0,Math.ceil((RACE-today)/86400000));
+  let cur=1;PLAN.forEach(w=>{if(today>=new Date(w.start+"T00:00:00"))cur=w.n;});
+  if(today<new Date(PLAN[0].start+"T00:00:00"))cur=1;
 
-const weeksEl = document.getElementById('weeks');
+  function ridge(){
+    const svg=document.getElementById("ridge"),dp=PLAN.map(w=>w.dp),max=Math.max(...dp)*1.08,W=480,H=84,pad=6;
+    const xs=i=>pad+(W-2*pad)*i/(dp.length-1),ys=v=>H-4-(H-14)*(v/max);
+    let line="M "+dp.map((v,i)=>xs(i).toFixed(1)+","+ys(v).toFixed(1)).join(" L ");
+    let area=line+" L "+xs(dp.length-1).toFixed(1)+","+H+" L "+xs(0).toFixed(1)+","+H+" Z",dots="";
+    dp.forEach((v,i)=>{const now=(i+1)===cur,race=(i+1)===12,c=race?"#c5872a":now?"#9ec3b2":"#3a5e52",r=race?4.5:now?4.5:2.4;
+      dots+='<circle cx="'+xs(i).toFixed(1)+'" cy="'+ys(v).toFixed(1)+'" r="'+r+'" fill="'+c+'"'+(now?' class="pulse"':"")+"/>";
+      if(race)dots+='<path d="M'+xs(i).toFixed(1)+" "+(ys(v)-6).toFixed(1)+' l8 3 -8 3 z" fill="#c5872a"/>';});
+    svg.innerHTML='<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5e52" stop-opacity=".55"/><stop offset="1" stop-color="#14302a" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#rg)"/><path d="'+line+'" fill="none" stroke="#7fa896" stroke-width="2" stroke-linejoin="round"/>'+dots+'<style>.pulse{animation:p 1.8s ease-in-out infinite}@keyframes p{0%,100%{opacity:1}50%{opacity:.35}}</style>';
+  }
+  function renfoBlk(k){const R=RENFO[k];return '<div class="blk b-renfo"><div class="h">🏋️ '+R.name+'</div><div style="font-size:11.5px;opacity:.8;margin-bottom:4px">'+R.sets+'</div><ul>'+R.ex.map(e=>"<li>"+e+"</li>").join("")+"</ul></div>";}
+  function nutriBlk(t){return '<div class="blk b-nutri"><div class="h">🍌 Nutrition</div>'+t+'</div>';}
+  function descBlk(){return '<div class="blk b-desc"><div class="h">⬇️ Descente (en fin de séance)</div><ul><li>6-8 × 1-2 min descente contrôlée</li><li>Cadence haute, petits pas, on freine avec les quadris</li></ul></div>';}
 
-function render(){
-  let html='';
-  let lastPhase=null;
-  PLAN.forEach((w,wi)=>{
-    if(w.ph){ html += `<div class="phase-head"><span>${w.ph}</span></div>`; }
-    const opened = state['open'+wi] ? 'open':'';
-    // week progress
-    let actCount=0, doneCount=0;
-    w.d.forEach((d,di)=>{ if(d[0]!=='repos'){actCount++; if(state[wi+'-'+di]) doneCount++;} });
-    const wDone = actCount>0 && doneCount===actCount;
-    const wPctRight = actCount? (100 - Math.round(doneCount/actCount*100)) : 100;
-
-    let days='';
-    w.d.forEach((d,di)=>{
-      const [type,text]=d;
-      const [cls,label]=TYPES[type];
-      const isRest = type==='repos';
-      const on = state[wi+'-'+di] ? 'on':'';
-      const checkedRow = (!isRest && on) ? 'checked':'';
-      const checkCls = isRest ? 'check rest' : 'check '+on;
-      days += `<div class="day ${checkedRow}">
-        <div class="daylabel">${DAYS[di]}</div>
-        <button class="${checkCls}" data-w="${wi}" data-d="${di}" ${isRest?'tabindex="-1" aria-hidden="true"':'aria-pressed="'+(on?'true':'false')+'" aria-label="Marquer '+label+' comme faite"'}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="#0C1714" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
-        </button>
-        <div class="dcontent">
-          <span class="dtype ${cls}">${label}</span>
-          <div class="dtext">${text}</div>
-        </div>
-      </div>`;
+  function render(){
+    const wrap=document.getElementById("weeks");wrap.innerHTML="";
+    PLAN.forEach(w=>{
+      const ids=w.s.map((_,i)=>"w"+w.n+"s"+i),nd=ids.filter(id=>done.has(id)).length,all=nd===4;
+      const card=document.createElement("div");
+      card.className="wk"+(w.n===cur?" now open":"")+(all?" done":"");
+      let sess=w.s.map((s,i)=>{const id="w"+w.n+"s"+i,ok=done.has(id);
+        let dt="<ul>"+s.detail.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+        if(s.renfo)dt+=renfoBlk(s.renfo);
+        if(s.descente)dt+=descBlk();
+        if(s.nutri)dt+=nutriBlk(s.nutri);
+        return '<div class="sess'+(ok?" ok":"")+(s.key?" key":"")+'" data-id="'+id+'">'+
+          '<div class="srow"><span class="box" data-box="1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>'+
+          '<div class="smid"><div class="day">'+s.d+'</div><div class="stitle">'+(s.race?"🏁 ":"")+s.title+'</div></div>'+
+          (s.badge?'<span class="badge">'+s.badge+'</span>':"")+'<span class="scaret">▶</span></div>'+
+          '<div class="detail">'+dt+'</div></div>';}).join("");
+      card.innerHTML='<div class="wkhead"><span class="wknum">S'+String(w.n).padStart(2,"0")+'</span>'+
+        '<div class="wktit"><div class="r">'+w.range+'</div><div class="d">'+nd+'/4 · '+w.dp.toLocaleString("fr-FR")+' m D+ · '+w.phase+'</div></div>'+
+        '<span class="tag '+w.tag+'">'+w.phase+'</span>'+(w.n===cur?'<span class="now-pill">EN COURS</span>':"")+'<span class="chev">▶</span></div>'+
+        '<div class="body">'+sess+'</div>';
+      card.querySelector(".wkhead").addEventListener("click",()=>card.classList.toggle("open"));
+      card.querySelectorAll(".sess").forEach(el=>{
+        const row=el.querySelector(".srow");
+        row.addEventListener("click",e=>{
+          if(e.target.closest("[data-box]")){const id=el.dataset.id;done.has(id)?done.delete(id):done.add(id);save();render();}
+          else el.classList.toggle("exp");
+        });
+      });
+      wrap.appendChild(card);
     });
-
-    html += `<div class="week ${opened} ${wDone?'done':''}" id="w${wi}">
-      <div class="whead" data-toggle="${wi}" tabindex="0" role="button" aria-expanded="${opened?'true':'false'}">
-        <div class="wnum">${w.n}</div>
-        <div class="winfo">
-          <div class="wt">Semaine ${w.n} · ${w.t}</div>
-          <div class="wd">${w.date}</div>
-        </div>
-        <div class="wright"><div class="vol"><b>${w.vol}</b> · ${w.dp}</div></div>
-        <div class="chev">▶</div>
-      </div>
-      <div class="wprog"><i style="right:${wPctRight}%"></i></div>
-      <div class="wbody">
-        ${days}
-        <div class="wtip">${w.tip}</div>
-      </div>
-    </div>`;
-  });
-  weeksEl.innerHTML = html;
-  bind();
-  updateGlobal();
-}
-
-function updateGlobal(){
-  let done=0;
-  PLAN.forEach((w,wi)=>w.d.forEach((d,di)=>{ if(d[0]!=='repos' && state[wi+'-'+di]) done++; }));
-  const pct = Math.round(done/totalActive*100);
-  document.getElementById('gpct').textContent = pct+'%';
-  document.getElementById('gbar').style.width = pct+'%';
-}
-
-function bind(){
-  document.querySelectorAll('.check:not(.rest)').forEach(b=>{
-    b.addEventListener('click',e=>{
-      e.stopPropagation();
-      const k=b.dataset.w+'-'+b.dataset.d;
-      state[k]=!state[k]; save(); render();
-    });
-  });
-  document.querySelectorAll('.whead').forEach(h=>{
-    const wi=h.dataset.toggle;
-    const toggle=()=>{ state['open'+wi]=!state['open'+wi]; save(); render(); };
-    h.addEventListener('click',toggle);
-    h.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
-  });
-}
-
-document.getElementById('reset').addEventListener('click',()=>{
-  if(confirm('Effacer toute ta progression cochée ?')){ state={}; save(); render(); }
-});
-
-// countdown
-function tick(){
-  const now=new Date();
-  const diff=RACE-now;
-  const el=document.getElementById('countdown');
-  const lab=document.getElementById('cd-label');
-  if(diff<=0){ el.textContent='GO'; lab.textContent='c\'est le jour J'; return; }
-  const days=Math.ceil(diff/86400000);
-  el.textContent=days;
-  lab.textContent= days>1 ? 'jours avant le départ':'jour avant le départ';
-}
-tick(); setInterval(tick,60000);
-
-render();
-
-// hors-ligne : enregistre le service worker
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-}
+    const n=done.size;document.getElementById("pval").textContent=n+" / 48";
+    document.getElementById("fill").style.width=(100*n/48)+"%";
+    document.getElementById("alert").style.display=(cur<=1)?"block":"none";
+  }
+  function protos(){
+    const p=document.getElementById("protos");p.innerHTML="";
+    PROTOS.forEach(x=>{const d=document.createElement("div");d.className="proto";
+      d.innerHTML='<div class="phead"><span class="pi">'+x.ic+'</span>'+x.t+'<span class="chev" style="margin-left:auto">▶</span></div><div class="pbody">'+PROTOHTML[x.h]+'</div>';
+      d.querySelector(".phead").addEventListener("click",()=>d.classList.toggle("open"));p.appendChild(d);});
+  }
+  document.getElementById("reset").addEventListener("click",()=>{if(confirm("Décocher toutes les séances ?")){done.clear();save();render();}});
+  ridge();render();protos();
+})();
 </script>
 </body>
 </html>
